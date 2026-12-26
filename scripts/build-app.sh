@@ -2,6 +2,7 @@
 # Builds build/Yakku.app. Set SIGN_IDENTITY to sign with a real certificate.
 # Set CONFIG=debug for faster rebuilds while developing. Debug code runs slower, so use the default,
 # release, for real meetings or to judge caption speed.
+# Set VERSION=1.2.3 to use that version instead of the one in Info.plist. Releases take it from their tag.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -12,6 +13,10 @@ app=build/new/Yakku.app
 rm -rf build/new
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Frameworks" "$app/Contents/Resources"
 cp Support/Info.plist "$app/Contents/Info.plist"
+if [ -n "${VERSION:-}" ]; then
+    plutil -replace CFBundleShortVersionString -string "$VERSION" "$app/Contents/Info.plist"
+    plutil -replace CFBundleVersion -string "$VERSION" "$app/Contents/Info.plist"
+fi
 cp -R Support/Licenses "$app/Contents/Resources/Licenses"
 cp Support/Icon/AppIcon.icns Support/Icon/menu-bar.svg Support/Icon/menu-bar-listening.svg "$app/Contents/Resources/"
 products="$(swift build -c "$config" --show-bin-path)"

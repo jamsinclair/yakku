@@ -1,0 +1,56 @@
+# Builds the DMG when a release is published, and adds it to the release's downloads.
+# The version comes from the release's tag, such as v0.2.0.
+# Run it by hand from the Actions tab to try the build without a release. The DMG is then on the page of that run.
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+
+jobs:
+  dmg:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read the version from the tag
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The tag has to look like v1.2.3, but it is $TAG."
+            exit 1
+          fi
+          echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
+      - name: Test
+        run: swift test
+      - name: Build the DMG
+        run: ./scripts/build-dmg.sh
+      - name: Write the checksum
+        working-directory: build
+        run: for dmg in Yakku-*.dmg; do shasum -a 256 "$dmg" | tee "$dmg.sha256"; done
+      - name: Add to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" build/Yakku-*.dmg build/Yakku-*.dmg.sha256 --clobber --repo "$GITHUB_REPOSITORY"
+      - name: Keep the DMG from a trial run
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Yakku
+          path: build/Yakku-*.dmg*
+          if-no-files-found: error
