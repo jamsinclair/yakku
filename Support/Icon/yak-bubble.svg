@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Horns, then the bubble with its tail, then the eyes cut out of it. -->
+  <path fill-rule="evenodd" d="M72 48L8 168L64 240H112V168H100ZM440 48L504 168L448 240H400V168H412ZM128 168H384V360L344 400H248L168 464V400L128 360ZM184 256V304H224V256ZM288 256V304H328V256Z"/>
+</svg>

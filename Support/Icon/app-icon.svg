@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- yak-bubble-color.svg on a tile. Run scripts/build-icon.sh after changing it. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#5E9AA8"/>
+  <g transform="translate(512 512) scale(1.35) translate(-256 -256)">
+    <path fill="#E8D9BC" d="M72 48L8 168L64 240H448L504 168L440 48L412 168H100Z"/>
+    <path fill="#462B1E" d="M128 168H384V360L344 400H248L168 464V400L128 360Z"/>
+    <path fill="#5B3A29" d="M128 168H256V400H248L168 464V400L128 360Z"/>
+    <path fill="#8A5A3C" d="M128 168H384L256 328Z"/>
+    <path fill="#F6ECD8" d="M184 256H224V304H184ZM288 256H328V304H288Z"/>
+  </g>
+</svg>

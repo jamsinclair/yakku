@@ -1,0 +1,13 @@
+# Build output
+.build/
+build/
+
+# Notes, decision records and experiments, kept locally
+docs/
+*.tmp.md
+scratch/
+zoom-probe/
+
+# Tools and system files
+.playwright-mcp/
+.DS_Store

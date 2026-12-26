@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Each layer runs under the next, so no seams show between facets. -->
+  <path fill="#D9C7A6" d="M80 24L16 152L80 224H432L496 152L432 24L400 152H112Z"/>
+  <path fill="#462B1E" d="M176 152H336L352 224L368 344L256 488L144 344L160 224Z"/>
+  <path fill="#5B3A29" d="M176 152H256V488L144 344L160 224Z"/>
+  <path fill="#8A5A3C" d="M176 152H336L256 312Z"/>
+</svg>
