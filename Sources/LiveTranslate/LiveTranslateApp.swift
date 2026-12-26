@@ -24,7 +24,7 @@ struct LiveTranslateApp: App {
         Window("Yakku", id: "captions") {
             CaptionView(listener: listener)
         }
-        .defaultSize(width: 560, height: 320)
+        .defaultSize(width: 720, height: 480)
         .windowToolbarStyle(.unifiedCompact)
         .defaultLaunchBehavior(.presented)
         .commands {
