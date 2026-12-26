@@ -17,6 +17,9 @@ Yakku is a free, open-source macOS app that transcribes and translates speech in
 It works with any app that plays sound, such as Zoom, Microsoft Teams or YouTube in your browser. For a conversation in
 the room, it can use your microphone. No bot joins your call.
 
+**This is an early release**, so expect some rough edges. If something goes wrong, please
+[open an issue](https://github.com/jamsinclair/yakku/issues).
+
 ![Live captions in English for a meeting in Japanese, with the original text and speaker labels](images/captions.jpg)
 
 - Captions translated into 21 languages, with optional speaker labels for meetings that you can change to names
@@ -35,31 +38,32 @@ Mac. Yakku only needs the internet to download models. Two translation options h
 
 ## Get started
 
-You need a Mac with Apple silicon, macOS 26 and Xcode 26 or later.
+You need a Mac with Apple silicon and macOS 26 or later.
 
-```sh
-./scripts/build-app.sh
-open build/Yakku.app
-```
+1. Download the DMG file from the [latest release](https://github.com/jamsinclair/yakku/releases/latest).
+2. Open it and drag Yakku to the Applications folder. Then open Yakku from Applications. When macOS says it could not
+   verify the app, click **Done**, not **Move to Trash**.
+3. Open **System Settings > Privacy & Security** and scroll down to **Security**.
+4. Next to the message about Yakku, click **Open Anyway**. The button is there for about an hour after you try to open
+   the app.
+5. Click **Open Anyway** again, and enter your password if asked.
+
+macOS blocks Yakku the first time because it is free, and made without a paid Apple developer account, so Apple has not
+checked it. You need to do this once for each version you download. Only do it for a copy from this repository.
 
 Setup recommends models for your languages and your Mac. Nothing downloads until you agree.
 Then choose what to listen to and the languages, and click **Start Captions**.
 
 ![The start screen, with the app to listen to, the microphone and the languages](images/start.jpg)
 
-### Opening a downloaded copy
+### Building it yourself
 
-If you download Yakku instead of building it, macOS will block it the first time. This is because Yakku is free, and made
-without a paid Apple developer account, so Apple has not checked it. To open it:
+You also need Xcode 26 or later.
 
-1. Open the DMG file and drag Yakku to the Applications folder. Then open Yakku from Applications. When macOS says it
-   could not verify the app, click **Done**, not **Move to Trash**.
-2. Open **System Settings > Privacy & Security** and scroll down to **Security**.
-3. Next to the message about Yakku, click **Open Anyway**. The button is there for about an hour after you try to open
-   the app.
-4. Click **Open Anyway** again, and enter your password if asked.
-
-You need to do this once for each version you download. Only do it for a copy from this repository.
+```sh
+./scripts/build-app.sh
+open build/Yakku.app
+```
 
 ## Choosing models
 
