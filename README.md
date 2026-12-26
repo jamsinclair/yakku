@@ -1,8 +1,17 @@
+<div align="center">
+
 <img src="images/logo.png" width="128" alt="Yakku logo: a yak whose face is a speech bubble">
 
 # Yakku
 
 **Live translate for meetings, videos and more**, on your Mac.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Platform: macOS 26 or later](https://img.shields.io/badge/platform-macOS%2026%2B-lightgrey?logo=apple)](#get-started)
+[![Chip: Apple silicon](https://img.shields.io/badge/chip-Apple%20silicon-lightgrey)](#get-started)
+[![Swift 6.2](https://img.shields.io/badge/Swift-6.2-F05138?logo=swift&logoColor=white)](Package.swift)
+
+</div>
 
 Yakku is a free, open-source macOS app that transcribes and translates speech in real time, and shows it as live captions.
 It works with any app that plays sound, such as Zoom, Microsoft Teams or YouTube in your browser. For a conversation in
