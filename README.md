@@ -29,7 +29,8 @@ the room, it can use your microphone. No bot joins your call.
 ## Privacy
 
 Speech recognition and translation run on your Mac. Yakku does not keep audio, and saves transcripts in a folder on your
-Mac. Yakku only needs the internet to download models. Two translation options have exceptions:
+Mac. Yakku only needs the internet to download models, and to check GitHub for a new version once a day. You can turn the
+check off in Settings. It sends nothing about you or what was said. Two translation options have exceptions:
 
 - **Apple Translation** works on your Mac, but Apple
   [may collect usage data](https://developer.apple.com/documentation/translation/translationsession), such as the
@@ -49,7 +50,7 @@ You need a Mac with Apple silicon and macOS 26 or later.
 5. Click **Open Anyway** again, and enter your password if asked.
 
 macOS blocks Yakku the first time because it is free, and made without a paid Apple developer account, so Apple has not
-checked it. You need to do this once for each version you download. Only do it for a copy from this repository.
+checked it. You only need to do this once, because Yakku then updates itself. Only do it for a copy from this repository.
 
 Setup recommends models for your languages and your Mac. Nothing downloads until you agree.
 Then choose what to listen to and the languages, and click **Start Captions**.
@@ -64,6 +65,8 @@ You also need Xcode 26 or later.
 ./scripts/build-app.sh
 open build/Yakku.app
 ```
+
+A copy you build yourself does not update itself.
 
 ## Choosing models
 

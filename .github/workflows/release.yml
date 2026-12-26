@@ -1,4 +1,6 @@
-# Builds the DMG when a release is published, and adds it to the release's downloads.
+# Builds the DMG when a release is published, and adds it to the release's downloads, with the appcast.xml that tells
+# installed copies about it. Until that is there, they notice nothing.
+# scripts/make-signing-keys.sh makes the keys, which are kept in the repository's secrets.
 # The version comes from the release's tag, such as v0.2.0.
 # Run it by hand from the Actions tab to try the build without a release. The DMG is then on the page of that run.
 name: Release
@@ -36,8 +38,39 @@ jobs:
           echo "VERSION=${TAG#v}" >> "$GITHUB_ENV"
       - name: Test
         run: swift test
+      - name: Get the signing certificate
+        env:
+          SIGNING_CERTIFICATE: ${{ secrets.SIGNING_CERTIFICATE }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -z "$SIGNING_CERTIFICATE" ]; then
+            # A release without it would lose the permissions people gave the one before.
+            if [ "$GITHUB_EVENT_NAME" = release ]; then echo "::error::There is no SIGNING_CERTIFICATE secret."; exit 1; fi
+            echo "::warning::There is no SIGNING_CERTIFICATE secret, so this build is not signed with it."
+            exit 0
+          fi
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password="$(uuidgen)"
+          printf '%s' "$SIGNING_CERTIFICATE" | base64 -D > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$SIGNING_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          rm "$RUNNER_TEMP/certificate.p12"
+          echo "SIGN_IDENTITY=Yakku" >> "$GITHUB_ENV"
       - name: Build the DMG
         run: ./scripts/build-dmg.sh
+      - name: Write the appcast
+        if: github.event_name == 'release'
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+          NOTES_TEXT: ${{ github.event.release.body }}
+        run: |
+          plutil -extract SUPublicEDKey raw Support/Info.plist
+          printf '%s' "$NOTES_TEXT" > "$RUNNER_TEMP/notes.md"
+          NOTES="$RUNNER_TEMP/notes.md" ./scripts/build-appcast.sh
       - name: Write the checksum
         working-directory: build
         run: for dmg in Yakku-*.dmg; do shasum -a 256 "$dmg" | tee "$dmg.sha256"; done
@@ -46,7 +79,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" build/Yakku-*.dmg build/Yakku-*.dmg.sha256 --clobber --repo "$GITHUB_REPOSITORY"
+        run: |
+          gh release upload "$TAG" build/Yakku-*.dmg build/Yakku-*.dmg.sha256 --clobber --repo "$GITHUB_REPOSITORY"
+          # Last, because it sends installed copies to the DMG.
+          gh release upload "$TAG" build/appcast.xml --clobber --repo "$GITHUB_REPOSITORY"
       - name: Keep the DMG from a trial run
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7

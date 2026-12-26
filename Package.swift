@@ -6,12 +6,13 @@ let package = Package(
     platforms: [.macOS(.v26)],
     dependencies: [
         .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.18.8", traits: ["Diarizer"]),
+        .package(url: "https://github.com/sparkle-project/Sparkle.git", from: "2.11.1"),
     ],
     targets: [
         .executableTarget(
             name: "LiveTranslate",
-            dependencies: [.product(name: "FluidAudio", package: "FluidAudio"), "llama"],
-            // Where llama.framework is: beside a plain build, and in the app that build-app.sh makes.
+            dependencies: [.product(name: "FluidAudio", package: "FluidAudio"), .product(name: "Sparkle", package: "Sparkle"), "llama"],
+            // Where the frameworks are: beside a plain build, and in the app that build-app.sh makes.
             linkerSettings: [.unsafeFlags([
                 "-Xlinker", "-rpath", "-Xlinker", "@executable_path", "-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks",
             ])]

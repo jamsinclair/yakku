@@ -54,6 +54,7 @@ private struct GeneralSettings: View {
     @AppStorage(TextSize.key) private var textSize = TextSize.medium
     @AppStorage(Listener.savesTranscriptsKey) private var savesTranscripts = true
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
+    @State private var updatesAutomatically = Updates.shared.isAutomatic
 
     var body: some View {
         Form {
@@ -61,6 +62,13 @@ private struct GeneralSettings: View {
                 .onChange(of: launchesAtLogin) { _, isOn in setLaunchAtLogin(isOn) }
             Toggle("Save transcripts", isOn: $savesTranscripts)
             Picker("Text size", selection: $textSize) { TextSize.choices }
+            if Updates.isSupported {
+                Toggle(isOn: $updatesAutomatically) {
+                    Text("Update automatically")
+                    Text("Checks GitHub once a day. Updates are installed when you quit Yakku.")
+                }
+                .onChange(of: updatesAutomatically) { _, isOn in Updates.shared.isAutomatic = isOn }
+            }
         }
     }
 

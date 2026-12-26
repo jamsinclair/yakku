@@ -4,10 +4,10 @@
 <dict>
 	<key>CFBundleExecutable</key>
 	<string>Yakku</string>
-	<key>CFBundleIdentifier</key>
-	<string>tokyo.jamie.Yakku</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>tokyo.jamie.Yakku</string>
 	<key>CFBundleName</key>
 	<string>Yakku</string>
 	<key>CFBundlePackageType</key>
@@ -20,9 +20,17 @@
 	<string>26.0</string>
 	<key>LSUIElement</key>
 	<true/>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>Yakku can transcribe and translate what you and people near you say. Audio stays on this Mac.</string>
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>Yakku listens to the app you choose so it can transcribe and translate it. Audio stays on this Mac.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Yakku can transcribe and translate what you and people near you say. Audio stays on this Mac.</string>
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://github.com/jamsinclair/yakku/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>C1H4SdlCUL2W+7YDuUHCDwthyAM+Ak9xbYWPePEjfOg=</string>
 </dict>
 </plist>

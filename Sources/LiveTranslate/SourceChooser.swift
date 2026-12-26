@@ -18,6 +18,7 @@ struct SourceChooser: View {
                 VStack(spacing: 10) {
                     startButton
                     ModelsLine()
+                    UpdateLine()
                 }
             }
             .padding(.vertical, 16)
@@ -27,6 +28,7 @@ struct SourceChooser: View {
                     problems
                     startButton
                     ModelsLine()
+                    UpdateLine()
                 }
                 .padding(.vertical, 10)
             }

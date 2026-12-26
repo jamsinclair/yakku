@@ -18,7 +18,13 @@ enum Main {
 
 struct LiveTranslateApp: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
-    @State private var listener = Listener()
+    @State private var listener: Listener
+
+    init() {
+        let listener = Listener()
+        _listener = State(initialValue: listener)
+        Updates.shared.start { listener.isListening && !listener.isPaused }
+    }
 
     var body: some Scene {
         Window("Yakku", id: "captions") {
@@ -119,6 +125,7 @@ private struct MenuContent: View {
             openWindow(id: SetupView.id)
             NSApp.activate()
         }
+        UpdateMenuItem(isCaptioning: listener.isListening && !listener.isPaused)
         Button("About Yakku") { showAbout() }
         Button("Quit Yakku") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
