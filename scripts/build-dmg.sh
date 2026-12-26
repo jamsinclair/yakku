@@ -77,8 +77,9 @@ sync
 hdiutil detach "$volume"
 trap 'rm -f "$writable"' EXIT
 hdiutil convert "$writable" -format UDZO -ov -o "$dmg"
-if [ -n "${SIGN_IDENTITY:-}" ]; then
-    codesign --force --sign "$SIGN_IDENTITY" "$dmg"
-fi
+# Only with a certificate from Apple. macOS checks a signed DMG when it is opened, and warns about any other certificate.
+case "${SIGN_IDENTITY:-}" in
+    "Developer ID"*) codesign --force --sign "$SIGN_IDENTITY" "$dmg" ;;
+esac
 rm -rf "$stage"
 echo "Built $dmg"
