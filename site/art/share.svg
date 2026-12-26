@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Helvetica Neue">
+  <!-- The image shown when a link is shared. After changing it, run in site/:
+       rsvg-convert -w 1200 art/share.svg -o public/share.png -->
+  <rect width="1200" height="630" fill="#5E9AA8"/>
+  <path fill="#F6ECD8" d="M0 560L1200 500V630H0Z"/>
+  <g transform="translate(690 95) scale(0.88)">
+    <path fill="#E8D9BC" d="M72 48L8 168L64 240H448L504 168L440 48L412 168H100Z"/>
+    <path fill="#462B1E" d="M128 168H384V360L344 400H248L168 464V400L128 360Z"/>
+    <path fill="#5B3A29" d="M128 168H256V400H248L168 464V400L128 360Z"/>
+    <path fill="#8A5A3C" d="M128 168H384L256 328Z"/>
+    <path fill="#F6ECD8" d="M184 256H224V304H184ZM288 256H328V304H288Z"/>
+  </g>
+  <g fill="#2E1B12">
+    <text x="80" y="215" font-size="112" font-weight="bold">Yakku</text>
+    <text x="80" y="300" font-size="44" font-weight="bold">Live translate for meetings,</text>
+    <text x="80" y="354" font-size="44" font-weight="bold">videos and more</text>
+    <text x="80" y="424" font-size="30">Free and private, on your Mac</text>
+  </g>
+</svg>

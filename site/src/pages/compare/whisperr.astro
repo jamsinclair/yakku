@@ -1,0 +1,121 @@
+---
+import Page from "../../layouts/Page.astro";
+import { getIt, repo } from "../../site";
+
+// Check these facts against Whisperr's site before changing the date.
+const checked = "27 December 2026";
+const pricing = "https://whisperr.co/pricing";
+const security = "https://whisperr.co/security";
+---
+
+<Page
+  title="Whisperr Alternative for Mac: Free, Private and On-Device | Yakku"
+  description="Compare Yakku and Whisperr for live translation on a Mac: price, privacy, languages and features. Yakku is free, open source and translates on your Mac."
+>
+  <div class="band">
+    <div class="wrap">
+      <h1>A free, private Whisperr alternative for Mac</h1>
+      <p>Whisperr and Yakku both translate speech as you hear it. Whisperr is a paid service that runs on many devices and uses servers. Yakku is a free Mac app that does the work on your computer.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Yakku and Whisperr compared</h2>
+      <table>
+          <thead>
+            <tr><td></td><th scope="col">Yakku</th><th scope="col">Whisperr</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Price</th>
+              <td>Free</td>
+              <td><a href={pricing}>$9.99 a week or $84.99 a year</a> on the web. App store prices may differ</td>
+            </tr>
+            <tr>
+              <th scope="row">Time limit</th>
+              <td>None</td>
+              <td>3 hours a session on paid plans, 2 minutes on the free web app</td>
+            </tr>
+            <tr>
+              <th scope="row">Where speech is processed</th>
+              <td>On your Mac</td>
+              <td><a href={security}>Servers in the United States</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Audio recordings</th>
+              <td>Not kept</td>
+              <td>Not kept</td>
+            </tr>
+            <tr>
+              <th scope="row">Transcripts</th>
+              <td>Saved in a folder on your Mac</td>
+              <td>Saved to your account if you choose. Otherwise deleted from its servers within 7 days</td>
+            </tr>
+            <tr>
+              <th scope="row">Languages</th>
+              <td>Captions in 21</td>
+              <td>More than 100</td>
+            </tr>
+            <tr>
+              <th scope="row">Spoken translation</th>
+              <td>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Meetings</th>
+              <td>Listens to the app on your Mac. No bot</td>
+              <td>Listens to your computer's audio, or sends a bot to the call on paid plans</td>
+            </tr>
+            <tr>
+              <th scope="row">Devices</th>
+              <td>Macs with Apple silicon and macOS 26 or later</td>
+              <td>Macs with Apple silicon, Windows, iPhone, iPad, Android and the web</td>
+            </tr>
+            <tr>
+              <th scope="row">Open source</th>
+              <td><a href={repo}>Yes, MIT License</a></td>
+              <td>Not mentioned on its site</td>
+            </tr>
+          </tbody>
+        </table>
+    </div>
+  </section>
+
+  <section class="horn">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <h2>Choose Yakku if</h2>
+        <ul>
+          <li>you want speech to be processed on your own computer</li>
+          <li>you want it free, with no account</li>
+          <li>you need captions without an internet connection</li>
+          <li>you want to read or change the code</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Choose Whisperr if</h2>
+        <ul>
+          <li>you need it on a phone, a tablet or Windows</li>
+          <li>your language is not one that Yakku supports</li>
+          <li>you want to hear the translation spoken aloud</li>
+          <li>you want to share live captions with other people</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>How private is each one?</h2>
+      <p>Whisperr sends your audio to its servers over an encrypted connection. It says it never stores the audio, and does not use it to train AI. You need to trust Whisperr and the companies it uses for speech recognition and translation.</p>
+      <p>Yakku transcribes and translates on your Mac, so your audio is not sent anywhere. There are two exceptions to know about. If you choose an Ollama cloud model, the text is sent to Ollama's servers. If you use Apple Translation, Apple may collect usage data, such as the languages used, but not what was said.</p>
+
+      <h2 style="margin-top: 3rem">What does Yakku ask of your Mac?</h2>
+      <p>Because the work happens on your Mac, you download the models first. The app is only about 45 MB, and the default speech model is another 0.5 GB. More accurate models need more space and memory, and setup recommends ones that suit your Mac.</p>
+      <div class="actions"><a class="button" href={getIt.href}>{getIt.label}</a></div>
+
+      <p class="small" style="margin-top: 3rem">We make Yakku, and have no connection to Whisperr. The details about Whisperr come from its <a href="https://whisperr.co/">website</a>, <a href={pricing}>pricing</a> and <a href={security}>security</a> pages, checked on {checked}. We have not tested the two apps side by side. If something is out of date, <a href={`${repo}/issues`}>tell us on GitHub</a>.</p>
+    </div>
+  </section>
+</Page>

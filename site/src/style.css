@@ -1,0 +1,130 @@
+/* The colours come from the logo. Teal is too light for text on cream, so links use a darker one. */
+:root {
+  --teal: #5e9aa8;
+  --teal-dark: #2f6572;
+  --horn: #e8d9bc;
+  --cream: #f6ecd8;
+  --fur: #462b1e;
+  --ink: #2e1b12;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 1.125rem/1.6 -apple-system, system-ui, sans-serif;
+}
+
+.wrap { width: min(100% - 3rem, 62rem); margin-inline: auto; }
+.narrow { max-width: 42rem; }
+
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { margin: 0; font-size: clamp(2.4rem, 5.5vw, 3.75rem); font-weight: 800; letter-spacing: -0.03em; }
+h2 { margin: 0 0 1.25rem; font-size: clamp(1.7rem, 3.5vw, 2.25rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+p { margin: 0 0 1rem; text-wrap: pretty; }
+a { color: var(--teal-dark); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+section { padding-block: 3.5rem; }
+
+/* Header and the teal band below it */
+.top, .band { background: var(--teal); }
+.top nav { display: flex; align-items: center; gap: 1.5rem; padding-block: 1.25rem; }
+.top a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.top .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; font-size: 1.25rem; font-weight: 800; }
+.brand img { border: 2px solid var(--cream); border-radius: 9px; }
+
+.band { padding-block: 3rem 7rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); }
+.band p { max-width: 36rem; margin: 1.25rem 0 0; font-size: 1.25rem; line-height: 1.5; }
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 3rem; }
+
+/* The yak, saying something */
+.yak { display: flex; flex-direction: column; align-items: center; }
+.yak img { width: min(100%, 17rem); height: auto; }
+.speech {
+  position: relative;
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.4rem 1.1rem;
+  background: var(--cream);
+}
+.speech::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  width: 1.75rem;
+  height: 1.25rem;
+  background: var(--cream);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.speech span { display: block; }
+.speech .said { font-size: 1rem; opacity: 0.8; }
+.speech .caption { font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+.button { padding: 0.8rem 1.5rem; background: var(--fur); color: var(--cream); font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--ink); }
+.band .actions a:not(.button) { color: var(--ink); font-weight: 600; }
+.band .note { margin-top: 1rem; font-size: 1rem; }
+
+/* The screenshots are cropped to the window, so the corners are rounded here. */
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 3.4% / 4.5%; }
+.shot figcaption { margin-top: 1rem; font-size: 1rem; text-align: center; }
+.first { padding-top: 0; }
+.first .shot { max-width: 48rem; margin: -4rem auto 0; position: relative; }
+
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.three p { margin: 0; }
+
+.horn { background: var(--horn); }
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3.5rem; }
+.split dl { margin: 0; }
+dt { font-weight: 700; }
+dd { margin: 0 0 1.1rem; }
+
+.languages { display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; margin: 0 0 1.25rem; padding: 0; list-style: none; font-size: 1.25rem; font-weight: 600; }
+
+pre { overflow-x: auto; margin: 0 0 1rem; padding: 1.1rem 1.3rem; background: var(--fur); color: var(--cream); font-size: 0.95rem; }
+code { font-family: ui-monospace, monospace; }
+li { margin-bottom: 0.4rem; }
+
+details { border-top: 2px solid var(--horn); padding-block: 1rem; }
+details:last-of-type { border-bottom: 2px solid var(--horn); }
+summary { font-weight: 700; cursor: pointer; }
+details p { margin: 0.75rem 0 0; }
+
+/* Comparison */
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.9rem 1rem 0.9rem 0; border-bottom: 2px solid var(--horn); text-align: left; vertical-align: top; }
+thead th { font-size: 1.25rem; }
+tbody th { width: 24%; }
+tbody td { width: 38%; }
+.small { font-size: 1rem; }
+
+footer { padding-block: 2rem; background: var(--fur); color: var(--cream); font-size: 1rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+footer p { margin: 0; }
+footer a { color: inherit; }
+footer p + p a { margin-left: 1.25rem; }
+footer p + p a:first-child { margin-left: 0; }
+
+@media (max-width: 48rem) {
+  section { padding-block: 2.75rem; }
+  .hero, .three, .split { grid-template-columns: 1fr; }
+  .three, .split { gap: 2rem; }
+  .band { padding-block: 1.5rem 6rem; }
+  .yak img { width: 12rem; }
+
+  /* Each row's name goes above its two answers, so both fit. */
+  table, thead, tbody { display: block; }
+  thead td { display: none; }
+  tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; padding-block: 0.8rem; border-bottom: 2px solid var(--horn); }
+  th, td, tbody th, tbody td { width: auto; padding: 0; border: 0; }
+  tbody th { grid-column: 1 / -1; margin-bottom: 0.2rem; }
+}

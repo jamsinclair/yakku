@@ -1,0 +1,185 @@
+---
+import { Image } from "astro:assets";
+import captions from "../assets/captions.png";
+import start from "../assets/start.png";
+import yak from "../assets/yak.svg?url";
+import Page from "../layouts/Page.astro";
+import { getIt, released, repo } from "../site";
+
+const description =
+  "Yakku is a free, open-source Mac app that shows live translated captions for Zoom, Teams, YouTube and more. Speech is transcribed and translated on your Mac.";
+
+const languages = [
+  "Arabic", "Chinese (Simplified)", "Chinese (Traditional)", "Dutch", "English", "French", "German", "Greek", "Hindi",
+  "Indonesian", "Italian", "Japanese", "Korean", "Polish", "Portuguese", "Russian", "Spanish", "Thai", "Turkish",
+  "Ukrainian", "Vietnamese",
+];
+
+// Tells Google the name to show for the site in search results.
+const website = { "@type": "WebSite", name: "Yakku", url: Astro.site?.href };
+
+const app = {
+  "@type": "SoftwareApplication",
+  name: "Yakku",
+  description,
+  url: Astro.site?.href,
+  image: new URL("/share.png", Astro.site).href,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "macOS 26 or later",
+  isAccessibleForFree: true,
+  license: `${repo}/blob/main/LICENSE`,
+  sameAs: repo,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+const structuredData = { "@context": "https://schema.org", "@graph": [website, app] };
+---
+
+<Page title="Yakku: Free Live Translate App for Mac, Private and On-Device" description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+  <div class="band">
+    <div class="wrap hero">
+      <div>
+        <h1>Live translate for meetings, videos and more</h1>
+        <p>Yakku shows live translated captions for any app that plays sound. It is free, and it does the work on your Mac.</p>
+        <div class="actions">
+          <a class="button" href={getIt.href}>{getIt.label}</a>
+          {released && <a href={repo}>View the source</a>}
+        </div>
+        <p class="note"><strong>Early release</strong> for Macs with Apple silicon and macOS 26 or later</p>
+      </div>
+      <div class="yak">
+        <p class="speech">
+          <span class="said" lang="ja">写真はいつごろ届きますか？</span>
+          <span class="caption">When will the photos arrive?</span>
+        </p>
+        <img src={yak} width="512" height="512" alt="The Yakku logo: a yak whose face is a speech bubble" />
+      </div>
+    </div>
+  </div>
+
+  <section class="first">
+    <div class="wrap">
+      <figure class="shot">
+        <Image
+          src={captions}
+          widths={[640, 960, 1278]}
+          sizes="(max-width: 48rem) 92vw, 48rem"
+          loading="eager"
+          alt="The Yakku window during a Zoom meeting, with English captions above the original Japanese and a label for each speaker"
+        />
+        <figcaption>A meeting in Japanese, captioned in English</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap three">
+      <div>
+        <h2>Private</h2>
+        <p>Speech is transcribed and translated on your Mac. Yakku does not keep audio, and transcripts stay in a folder on your Mac.</p>
+      </div>
+      <div>
+        <h2>Free</h2>
+        <p>There is no account, API key, subscription or time limit. The code is <a href={repo}>open source</a>, so you can check how it works.</p>
+      </div>
+      <div>
+        <h2>Any app</h2>
+        <p>Use it with Zoom, Microsoft Teams, or YouTube in your browser. No bot joins your call.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="horn">
+    <div class="wrap split">
+      <div>
+        <h2>Choose what to listen to</h2>
+        <dl>
+          <dt>Meeting</dt>
+          <dd>Captions a call. You can include your microphone and label each speaker.</dd>
+          <dt>In Person</dt>
+          <dd>Uses your microphone to caption a conversation in the room.</dd>
+          <dt>Video</dt>
+          <dd>Captions videos and streams, without using your microphone.</dd>
+        </dl>
+        <p>Transcripts are saved as plain text, in the original language and in yours.</p>
+      </div>
+      <figure class="shot">
+        <Image
+          src={start}
+          widths={[480, 800, 1198]}
+          sizes="(max-width: 48rem) 92vw, 29rem"
+          alt="The Yakku start screen, with a choice of Meeting, In Person or Video, the app to listen to, the microphone and the languages"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Captions in 21 languages</h2>
+      <ul class="languages">
+        {languages.map((language) => <li>{language}</li>)}
+      </ul>
+      <p class="narrow">The languages Yakku can hear depend on the speech model you choose. The default hears 14, including Japanese, Chinese and Korean. Another hears 25 European languages. <a href={`${repo}#choosing-models`}>See all the models</a>.</p>
+    </div>
+  </section>
+
+  <section class="horn" id="get">
+    <div class="wrap narrow">
+      <h2>Get Yakku</h2>
+      <p>This is an early release, so expect some rough edges. If something goes wrong, <a href={`${repo}/issues`}>tell us on GitHub</a>.</p>
+      {
+        released ? (
+          <>
+            <p>You need a Mac with Apple silicon and macOS 26 or later.</p>
+            <ol>
+              <li><a href={getIt.href}>Download Yakku</a>, open the DMG file and drag Yakku to the Applications folder.</li>
+              <li>Open Yakku from Applications. When macOS says it could not verify the app, click <strong>Done</strong>.</li>
+              <li>Open <strong>System Settings &gt; Privacy &amp; Security</strong> and scroll down to <strong>Security</strong>.</li>
+              <li>Next to the message about Yakku, click <strong>Open Anyway</strong>, then confirm.</li>
+            </ol>
+            <p>macOS blocks Yakku the first time because it is made without a paid Apple developer account, so Apple has not checked it. You only need to do this once, because Yakku then updates itself.</p>
+          </>
+        ) : (
+          <>
+            <p>There is no download yet, so for now you build it yourself. You need a Mac with Apple silicon, macOS 26 and Xcode 26 or later.</p>
+            <pre tabindex="0"><code>{`git clone ${repo}.git\ncd yakku\n./scripts/build-app.sh\nopen build/Yakku.app`}</code></pre>
+          </>
+        )
+      }
+      <p>The app is only about 45 MB. The models that do the work are separate downloads, starting at 0.5 GB. Setup recommends ones for your languages and your Mac, and nothing downloads until you agree.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      <details>
+        <summary>Does anything I say leave my Mac?</summary>
+        <p>Not with the models that run in Yakku. If you choose an Ollama cloud model, the text is sent to Ollama's servers. Apple Translation works on your Mac, but Apple <a href="https://developer.apple.com/documentation/translation/translationsession">may collect usage data</a>, such as the languages used. This does not include what was said.</p>
+      </details>
+      <details>
+        <summary>Does it work offline?</summary>
+        <p>Yes, once the models are downloaded. Yakku only needs the internet to download them and to check for a new version once a day, unless you choose an Ollama cloud model. You can turn the check off.</p>
+      </details>
+      <details>
+        <summary>How do I translate a Zoom or Teams meeting on a Mac?</summary>
+        <p>Open Yakku, choose Meeting, and pick Zoom or Teams under "Listen to". Choose the language being spoken and the one you want to read, then click Start Captions. The host does not need to turn anything on.</p>
+      </details>
+      <details>
+        <summary>How much space does it need?</summary>
+        <p>The app is about 45 MB, and the default speech model is another 0.5 GB. Apple Translation is managed by macOS. The optional translation models are between 1.8 GB and 7 GB.</p>
+      </details>
+      <details>
+        <summary>Can it speak the translation aloud?</summary>
+        <p>No. Yakku shows captions and saves transcripts.</p>
+      </details>
+      <details>
+        <summary>Why is it called Yakku?</summary>
+        <p>In Japanese, <em>yaku</em> (<span lang="ja">訳</span>) means translation, and <em>yaku</em> (<span lang="ja">ヤク</span>) is also a yak. All the good names were taken. Hard yakka to find a name.</p>
+      </details>
+    </div>
+  </section>
+</Page>
